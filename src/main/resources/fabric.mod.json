@@ -26,8 +26,12 @@
 				"value": "com.example.testmod.client.TestModClient",
 				"adapter": "kotlin"
 			}
-		]
-	},
+		],
+		"cardinal-components": [
+		{
+		"adapter": "kotlin",
+		"value": "com.example.testmod.combat.ModComponents" }]
+		},
 	"mixins": [
 		"testmod.mixins.json",
 		{
@@ -35,6 +39,11 @@
 			"environment": "client"
 		}
 	],
+
+	"custom": {
+		"cardinal-components": ["testmod:combat"]
+	},
+
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~1.20.1",

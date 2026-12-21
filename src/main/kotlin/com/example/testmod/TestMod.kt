@@ -1,22 +1,21 @@
 package com.example.testmod
 
+import com.example.testmod.combat.CombatEngine
+import com.example.testmod.combat.ModComponents
+import com.example.testmod.network.CombatServerPackets
 import net.fabricmc.api.ModInitializer
-import net.minecraft.resources.ResourceLocation
-import org.slf4j.LoggerFactory
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
 
 object TestMod : ModInitializer {
-	const val MOD_ID: String = "testmod"
-
-	private val LOGGER = LoggerFactory.getLogger(MOD_ID)
-
 	override fun onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
+		CombatServerPackets.registerServer()
 
-		LOGGER.info("Hello Fabric world!")
+		ServerTickEvents.END_SERVER_TICK.register { server ->
+			CombatEngine.tick() // Обрабатываем отложенные удары по таймингу
+
+			for (player in server.playerList.players) {
+				ModComponents.COMBAT.get(player).tick()
+			}
+		}
 	}
-
-	fun id(path: String): ResourceLocation
-		= ResourceLocation(MOD_ID, path)
 }

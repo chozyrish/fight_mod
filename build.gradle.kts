@@ -12,6 +12,12 @@ repositories {
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
+	maven("https://maven.kosmx.dev/") {
+		name = "KosmX's maven"
+	}
+	maven("https://maven.ladysnake.org/releases") {
+		name = "Ladysnake Mods"
+	}
 }
 
 loom {
@@ -34,6 +40,12 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
     modImplementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
+
+	modImplementation("dev.kosmx.player-anim:player-animation-lib-fabric:${property("player_anim")}")
+
+
+	modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.2")
+	modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.2.2")
 }
 
 tasks.processResources {
